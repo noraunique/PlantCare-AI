@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantCare AI - Smart Gardening Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="bot-info">
+                <div class="bot-avatar">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="bot-details">
+                    <h1>PlantCare AI</h1>
+                    <p class="status">
+                        <span class="status-dot"></span>
+                        Online - Smart Gardening Assistant
+                    </p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" onmousedown="startVoice()" onmouseup="stopVoice()" onmouseleave="stopVoice()" ontouchstart="startVoice()" ontouchend="stopVoice()" title="Voice Input">
+                    <i class="fas fa-microphone" id="mic-icon"></i>
+                </button>
+                <button class="btn-icon" onclick="clearChat()" title="Clear Chat">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Chat Messages -->
+        <main class="chat-messages" id="chatMessages">
+            <div class="welcome-message">
+                <div class="bot-avatar">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="message-content">
+                    <h2>Hello! 🌱 I'm PlantCare AI</h2>
+                    <p>Your smart gardening and medicinal plant assistant. I can help you with:</p>
+                    <ul>
+                        <li>🌿 Plant care advice (watering, sunlight, soil, fertilizer)</li>
+                        <li>🦠 Disease identification and treatment</li>
+                        <li>💊 Medicinal plant information</li>
+                        <li>🌱 Beginner plant recommendations</li>
+                        <li>🧠 Learn new facts from you!</li>
+                    </ul>
+                    <p>Feel free to ask me anything or use the quick suggestions below!</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Suggestions -->
+        <section class="suggestions" id="suggestions">
+            <div class="suggestions-grid" id="suggestionsGrid">
+                <!-- Suggestions will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Input Area -->
+        <footer class="chat-input">
+            <div class="input-container">
+                <button class="btn-icon" onclick="toggleEmojis()" title="Add Emoji">
+                    <i class="fas fa-smile"></i>
+                </button>
+                <input 
+                    type="text" 
+                    id="messageInput" 
+                    placeholder="Ask me about plant care... 🌱"
+                    autocomplete="off"
+                    maxlength="500"
+                >
+                <button class="btn-icon" onclick="sendMessage()" id="sendButton" title="Send Message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="typing-indicator" id="typingIndicator">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </footer>
+
+        <!-- Emoji Picker -->
+        <div class="emoji-picker" id="emojiPicker" style="display: none;">
+            <div class="emoji-grid">
+                <span onclick="addEmoji('🌱')">🌱</span>
+                <span onclick="addEmoji('🌿')">🌿</span>
+                <span onclick="addEmoji('🪴')">🪴</span>
+                <span onclick="addEmoji('💧')">💧</span>
+                <span onclick="addEmoji('☀️')">☀️</span>
+                <span onclick="addEmoji('🌞')">🌞</span>
+                <span onclick="addEmoji('🦠')">🦠</span>
+                <span onclick="addEmoji('💊')">💊</span>
+                <span onclick="addEmoji('🍂')">🍂</span>
+                <span onclick="addEmoji('🥀')">🥀</span>
+                <span onclick="addEmoji('😊')">😊</span>
+                <span onclick="addEmoji('🤔')">🤔</span>
+                <span onclick="addEmoji('❤️')">❤️</span>
+                <span onclick="addEmoji('👍')">👍</span>
+                <span onclick="addEmoji('🙏')">🙏</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Recognition Indicator -->
+    <div class="voice-indicator" id="voiceIndicator" style="display: none;">
+        <div class="voice-animation">
+            <i class="fas fa-microphone"></i>
+        </div>
+        <p>Listening...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
